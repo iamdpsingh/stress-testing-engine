@@ -1,0 +1,96 @@
+{
+  "as_of": "2026-12-03T00:00:00Z",
+  "sources": [
+    {
+      "id": "synthetic",
+      "title": "Original synthetic assumptions; not observations",
+      "available_at": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "currency": "USD",
+  "cash": "500",
+  "factors": [
+    {
+      "id": "equity",
+      "unit": "index_point"
+    },
+    {
+      "id": "rate",
+      "unit": "rate_fraction"
+    }
+  ],
+  "positions": [
+    {
+      "id": "stock",
+      "issuer": "issuer-A",
+      "strategy": "demo",
+      "value": "500",
+      "sensitivities": [
+        {
+          "id": "equity",
+          "value": "5"
+        },
+        {
+          "id": "rate",
+          "value": "0"
+        }
+      ],
+      "curvature": [],
+      "liquidity": {
+        "haircut": "0.1",
+        "days_to_exit": 10
+      },
+      "source_ids": [
+        "synthetic"
+      ]
+    },
+    {
+      "id": "bond",
+      "issuer": "issuer-B",
+      "strategy": "demo",
+      "value": "1000",
+      "sensitivities": [
+        {
+          "id": "equity",
+          "value": "0"
+        },
+        {
+          "id": "rate",
+          "value": "-2000"
+        }
+      ],
+      "curvature": [],
+      "liquidity": {
+        "haircut": "0",
+        "days_to_exit": 1
+      },
+      "source_ids": [
+        "synthetic"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "recession",
+      "kind": "hypothetical",
+      "source_ids": [
+        "synthetic"
+      ],
+      "horizon_days": 5,
+      "shocks": [
+        {
+          "id": "equity",
+          "change": "-40",
+          "unit": "index_point"
+        },
+        {
+          "id": "rate",
+          "change": "0.01",
+          "unit": "rate_fraction"
+        }
+      ],
+      "defaults": []
+    }
+  ],
+  "minimum_nav": "1800"
+}
